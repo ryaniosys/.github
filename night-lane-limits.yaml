@@ -1,0 +1,31 @@
+# Autonomous night-lane limits and merge gate (IOSYS-4024 / IOSYS-4085).
+# Single-host-per-subscription runner: one subscription per developer, no account pooling.
+# Changing any limit requires a reviewed PR.
+version: 1
+updated: "2026-12-03"
+reason: "Initial Iteration 1 caps aligned with Chris's nightly window; empty auto-merge allowlist until night-shift label text changes."
+
+window_utc:
+  start: "21:30"
+  end: "03:00"
+  stop_new_tickets_minutes_before_end: 45
+
+caps:
+  max_tickets_per_night: 6
+  max_concurrent_per_host: 2
+  slot_wall_minutes: 30
+
+# Only tickets with a human-set Linear estimate <= threshold skip human plan approval
+# after peer plan review. Unestimated or larger tickets park after the reviewed plan.
+small_ticket_estimate_max: 2
+
+# Unblocking uses Linear's native Blocked label (human clears Blocked to unblock).
+# Do not rely on comment-signature parsing.
+unblock_mechanism: linear_blocked_label
+blocked_label: Blocked
+queue_label: night-shift
+
+# Merge gate: lead agents hold push-only GitHub tokens. Only the runner may merge,
+# and ONLY repos listed here (non-customer R&D repos). Kept empty until the
+# `night-shift` Linear label description no longer says "Never merged, never tagged".
+auto_merge_allowlist: []

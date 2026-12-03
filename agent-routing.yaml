@@ -1,0 +1,33 @@
+# Lead-agent routing table for Claude Code and Codex (IOSYS-4024 / IOSYS-4085).
+# Versioned in ryaniosys/.github next to CONVENTIONS.yaml so every developer's
+# agents read the same rules. Changes go through PR with date and reason.
+version: 1
+updated: "2026-12-03"
+reason: "Initial heuristic for Iteration 1 (value-first lean scope); tune from real PR outcomes and OpenObserve after 2-4 weeks."
+
+# Hard overrides checked before task-type matching.
+hard_rules:
+  client_data_or_scans: claude          # Codex never sees client documents, fixtures derived from them, or scans
+  host_without_read_isolation: claude   # Codex leads only when host capability confirms codex_may_lead: true
+
+# Task-type heuristic when no hard override applies.
+routes:
+  codex:
+    - terminal-heavy
+    - mechanical
+    - batch
+    - test-backed-bugfix
+    - clean-infra-slice
+  claude:
+    - cross-cutting
+    - design-heavy
+    - ui
+    - loosely-scoped
+    - client-data
+    - scan-pipeline
+
+tie_breaker: weekly_headroom            # Pick the subscription with more weekly allowance remaining
+default_lead: claude                    # Fallback when task type and headroom are tied or unknown
+support_agent:
+  claude: codex                         # Peer reviews plan and pre-reviews code (client-data stripped)
+  codex: claude

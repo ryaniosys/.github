@@ -1,0 +1,41 @@
+# Repositories requiring full human review before merge (IOSYS-4024 / IOSYS-4085).
+# Rule: any repo serving a client in production or holding client data requires
+# human review before merge. Opening a green, cross-model pre-reviewed PR in
+# these repos during night-shift is allowed; only merging waits for a human.
+version: 1
+updated: "2026-12-03"
+reason: "Codify the 5 baseline full-review repos plus customer repo prefixes for night-shift and pair workflow."
+
+# Explicit baseline full-review repos (rule from 2026-09-21).
+repos:
+  - IDPE
+  - gewo
+  - maxon
+  - erp2mqtt-bridge
+  - mte_knowledge-base
+
+# Prefix patterns that also require full human review before merge (e.g. Zebra, dormakaba / KeyPlan).
+customer_prefixes:
+  - "client-*"
+  - "zebra*"
+  - "dormakaba*"
+  - "keyplan*"
+  - "acryline*"
+  - "maxon_*"
+  - "gewo_*"
+  - "qeles*"
+  - "duap*"
+  - "IDPE_*"
+
+# Org-governance and shared-infra repos that are never auto-merged by night-shift.
+org_governance:
+  - ".github"
+  - ".github-private"
+  - "pr-agent-settings"
+  - "org-required-workflows"
+  - "iosys-gh-secret-scan"
+  - "LiteLLM-Proxy"
+
+night_shift_policy:
+  allow_open_pr: true       # Green, cross-model pre-reviewed PRs may open overnight
+  allow_auto_merge: false   # Merging always waits for a human review in the morning
