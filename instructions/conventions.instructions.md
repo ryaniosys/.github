@@ -40,6 +40,6 @@ Create work items in Linear, not GitHub. The `gh issue create` examples with `ty
 ## AI Agent Pair & Night Lane
 - **Lead routing**: `agent-routing.yaml` maps task types to Claude Code or Codex, enforces Claude-only routing for client data/scans and hosts without read-isolation, and breaks ties by weekly headroom.
 - **Full-review repos**: `full-review-repos.yaml` lists repositories where merging waits for a human (opening green, pre-reviewed PRs in `night-shift` is allowed).
-- **Night-lane limits**: `night-lane-limits.yaml` defines the nightly UTC window (`21:30–03:00`), ticket/concurrency caps, small-ticket estimate threshold, Linear `Blocked`-label unblocking, and the runner's `auto_merge_allowlist`.
+- **Night-lane limits**: `night-lane-limits.yaml` defines the nightly UTC window (`21:30–03:00`), ticket/concurrency caps, small-ticket estimate threshold, Linear `blockedBy`-relation unblocking (the `Blocked` label is legacy and not used), and the runner's `auto_merge_allowlist`.
 
 See `CONVENTIONS.yaml` for full machine-readable specifications.

@@ -19,10 +19,11 @@ caps:
 # after peer plan review. Unestimated or larger tickets park after the reviewed plan.
 small_ticket_estimate_max: 2
 
-# Unblocking uses Linear's native Blocked label (human clears Blocked to unblock).
-# Do not rely on comment-signature parsing.
-unblock_mechanism: linear_blocked_label
-blocked_label: Blocked
+# Unblocking uses Linear's native `blockedBy` issue relation (never the legacy `Blocked` label,
+# and never comment-signature parsing). When a ticket needs human input or plan approval, the
+# runner links a blocking human-action issue (`blocks: [<ticket>]`). Closing that blocker issue
+# (or removing the `blockedBy` link) returns the ticket to the night queue.
+unblock_mechanism: linear_blocked_by_relation
 queue_label: night-shift
 
 # Merge gate: lead agents hold push-only GitHub tokens. Only the runner may merge,
